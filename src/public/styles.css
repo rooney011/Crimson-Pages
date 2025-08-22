@@ -1,0 +1,219 @@
+/* ====== Global ====== */
+body {
+  background: linear-gradient(135deg, #1a1a1a, #000000);
+  color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  padding-bottom: 60px
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* ====== Branding ====== */
+.brand-title {
+  font-family: "Great Vibes", cursive;
+  font-size: 3rem;
+  color: #c62828; /* crimson red */
+  text-shadow: 2px 2px 10px rgba(198, 40, 40, 0.6);
+  margin-top: 1rem;
+  text-align: center;
+}
+
+/* ====== Carousel ====== */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  overflow: hidden;
+  margin: 2rem auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  background: rgba(255,255,255,0.05);
+  padding: 1rem;
+  margin-top: 2rem; 
+}
+
+.carousel {
+  display: flex;
+  transition: transform 0.4s ease-in-out;
+}
+
+.book-card {
+  min-width: 100%;
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1rem;
+}
+
+.book-cover img {
+  width: 180px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+.book-info {
+  max-width: 400px;
+  text-align: left;
+}
+
+.book-info h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  color: #ffdddd;
+}
+
+.book-info p {
+  margin: 0.3rem 0;
+  font-size: 1rem;
+  color: #ccc;
+}
+
+/* ====== Carousel Nav ====== */
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(198, 40, 40, 0.8);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: 0.3s ease;
+  margin-top: 2rem;
+}
+
+.nav:hover {
+  background: #ff4444;
+  box-shadow: 0 0 12px #ff4444;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* ====== Navbar Pills ====== */
+.nav-pills .nav-link.active {
+  background: linear-gradient(135deg, maroon, black);
+  color: white !important;
+  border: none;
+  font-family: "Great Vibes", cursive;
+  font-size: 1.3rem;   
+}
+
+.nav-pills .nav-link:hover {
+  background: linear-gradient(135deg, #800000, #000000);
+  color: white !important;
+}
+
+.nav-pills .nav-link {
+  color: #ffcccc;
+  transition: 0.3s ease;
+  font-family: "Great Vibes", cursive;
+  font-size: 1.3rem;   
+}
+
+/* ====== Footer ====== */
+footer {
+  text-align: center;
+  padding: 10px 0;
+  font-family: "Great Vibes", cursive;
+  font-size: 1.5rem;
+  color: #c62828;
+  
+}
+
+.navbar {
+  margin-top: 0.5rem;
+  margin-bottom: 3rem;
+}
+
+.navbar .nav {
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+
+  .form-title {
+    font-family: 'Great Vibes', cursive;
+    color: #c62828;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .book-form {
+    background: #1e1e1e;
+    border-radius: 15px;
+    padding: 25px;
+    width: 400px;
+    margin: 0 auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    text-align: left;
+  }
+
+  .book-form label {
+    font-weight: bold;
+    color: #c62828;
+  }
+
+  .book-form input,
+  .book-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #c62828;
+    border-radius: 8px;
+    background: #121212;
+    color: #fff;
+  }
+
+  .book-form textarea {
+    resize: vertical;
+    height: 80px;
+  }
+
+  .book-form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 25px;
+    background: #c62828;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+  }
+
+  .book-form button:hover {
+    background: #a10000;
+  }
+
+  .status-select {
+  background-color:#121212;
+  color: white; /* text color for readability */
+  padding: 5px;
+  border: 1px solid #c62828;
+  border-radius: 8px;
+
+}
+.status-select {
+  background-color: red;
+  color: white;      /* white text for readability */
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: none;
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Book</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <%- include('partials/header.ejs') %>
+    <h1 class="form-title">Add a New Book</h1>
+
+    <form action="/add" method="POST" class="book-form">
+      <label>Title</label>
+      <input type="text" name="title" required /><br /><br />
+
+      <label>Author</label>
+      <input type="text" name="author" /><br /><br />
+
+      <label>ISBN</label>
+      <input type="text" name="isbn" /><br /><br />
+
+      <label>Rating (1 – 5)</label>
+      <input type="number" name="rating" min="1" max="5" /><br /><br />
+
+      <label>Status</label>
+      <select name="status" class="status-select">
+        <option value="planned">Planned</option>
+        <option value="reading">Reading</option>
+        <option value="finished">Finished</option></select
+      ><br /><br />
+
+      <label>Started At</label>
+      <input type="date" name="started_at" /><br /><br />
+
+      <label>Finished At</label>
+      <input type="date" name="finished_at" /><br /><br />
+
+      <label>Notes</label>
+      <textarea name="notes"></textarea><br /><br />
+
+      <label>Tags (comma separated)</label>
+      <input
+        type="text"
+        name="tags"
+        placeholder="fiction, classic, must-read"
+      /><br /><br />
+
+      <label>Image URL (optional)</label>
+      <input
+        type="text"
+        name="image_url"
+        placeholder="/images/haunting.jpeg or https://..."
+      /><br /><br />
+
+      <button type="submit">Add Book</button>
+    </form>
+    <footer>
+    <%- include("partials/footer") %>
+      </footer>
+  </body>
+</html>
