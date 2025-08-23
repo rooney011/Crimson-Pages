@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Book</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <%- include('partials/header.ejs') %>
+
+<h1 class="page-title">About Crimson Pages</h1>
+
+<div class="about-container">
+  <p>
+    <strong>Crimson Pages</strong> is your personal book journal — a place to
+    track your reading journey, capture thoughts, and rediscover your
+    favorite stories.
+  </p>
+
+  <p>
+    With Crimson Pages, you can:
+    <ul>
+      <li>Add books with ratings, notes, and cover images</li>
+      <li>Track your progress with statuses: <em>Planned</em>, <em>Reading</em>, <em>Finished</em></li>
+      <li>Organize books using tags and dates</li>
+      <li>Edit or update your notes anytime</li>
+    </ul>
+  </p>
+
+  <p>
+    Built using Node.js, Express, PostgreSQL, and EJS templates.
+  </p>
+  <p class="signature">— Aneesh</p>
+
+</div>
+
+    <footer>
+    <%- include("partials/footer") %>
+      </footer>
+  </body>
+</html>

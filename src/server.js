@@ -47,34 +47,27 @@ app.get("/add", (req, res) => {
   res.render("add"); // views/add.ejs
 });
 
-// GET route to render edit form
+
 // Show edit form
 app.get("/edit/:id", async (req, res) => {
-  const book = await book.findById(req.params.id);
-  if (!book) {
-    return res.status(404).send("Book not found");
+  try {
+    const result = await pool.query("SELECT * FROM books WHERE id = $1", [req.params.id]);
+    const book = result.rows[0];
+
+    if (!book) {
+      return res.status(404).send("Book not found");
+    }
+
+    res.render("edit", { book });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Error loading book");
   }
-  res.render("edit", { book });
 });
 
-// Handle form submission
-app.post("/edit/:id", async (req, res) => {
-  const { title, author, isbn, rating, status, started_at, finished_at, notes, tags, image_url } = req.body;
-
-  await Book.findByIdAndUpdate(req.params.id, {
-    title,
-    author,
-    isbn,
-    rating,
-    status,
-    started_at,
-    finished_at,
-    notes,
-    tags: tags ? tags.split(",").map((t) => t.trim()) : [],
-    cover_url: image_url,
-  });
-
-  res.redirect("/books"); // or wherever your list page is
+// About page
+app.get("/about", (req, res) => {
+  res.render("about");
 });
 
 // Handle Add Book form submission
@@ -128,6 +121,36 @@ app.post("/add", async (req, res) => {
     res.status(500).send("Error saving book");
   }
 });
+// Handle edit form submission
+app.post("/edit/:id", async (req, res) => {
+  const { title, author, isbn, rating, status, started_at, finished_at, notes, tags, image_url } = req.body;
+
+  try {
+    await pool.query(
+      `UPDATE books 
+       SET title=$1, author=$2, isbn=$3, rating=$4, status=$5, started_at=$6, finished_at=$7, notes=$8, tags=$9, cover_url=$10, updated_at=NOW()
+       WHERE id=$11`,
+      [
+        title,
+        author,
+        isbn || null,
+        rating || null,
+        status,
+        started_at || null,
+        finished_at || null,
+        notes,
+        tags ? tags.split(",").map(t => t.trim()) : [],
+        image_url || null,
+        req.params.id
+      ]
+    );
+    res.redirect("/");
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Error updating book");
+  }
+});
+
 
 
 app.listen(port, () => {

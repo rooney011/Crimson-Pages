@@ -89,7 +89,7 @@ main {
   border: none;
   color: white;
   font-size: 2rem;
-  padding: 0.5rem 1rem;
+  padding: 1rem 1rem;
   cursor: pointer;
   border-radius: 50%;
   transition: 0.3s ease;
@@ -116,6 +116,8 @@ main {
 .nav-pills .nav-link:hover {
   background: linear-gradient(135deg, #800000, #000000);
   color: white !important;
+  
+  
 }
 
 .nav-pills .nav-link {
@@ -123,6 +125,8 @@ main {
   transition: 0.3s ease;
   font-family: "Great Vibes", cursive;
   font-size: 1.3rem;   
+  border-radius: 50%; /* makes it pill shape */
+
 }
 
 /* ====== Footer ====== */
@@ -216,4 +220,60 @@ footer {
   padding: 5px 10px;
   border-radius: 5px;
   border: none;
+}
+
+.btn-color {
+  background-color: #c62828;
+  color: white;      /* white text for readability */
+  padding: 10px 15px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-family: "Great Vibes", cursive;
+  font-size: 1.3rem;   
+}
+
+.btn-color:hover {
+  background: #ff4444;
+  box-shadow: 0 0 12px #ff4444;
+}
+
+.page-title {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #c62828;
+  font-family: "Great Vibes", cursive;
+  margin-top: 15px;
+
+}
+
+.about-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(198, 40, 40, 0.3);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  font-family: "Great Vibes", cursive;
+  font-size: 1.5rem;
+
+}
+
+.about-container ul {
+  margin: 10px 0 10px 20px;
+}
+
+.about-container strong {
+  color: #b71c1c;
+}
+
+.signature {
+  font-family: "Great Vibes", cursive; /* or another cursive font */
+  font-size: 2rem;
+  text-align: right;
+  margin-top: 30px;
+  color: #c62828;
 }
